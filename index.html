@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Student Dashboard – A premium interactive productivity web app for students.">
+    <title>Smart Student Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg>
+            </div>
+            <span class="brand-name">StudyHub</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-tab="attendance" id="nav-attendance">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                <span>Attendance</span>
+            </button>
+            <button class="nav-item" data-tab="tasks" id="nav-tasks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>Tasks</span>
+            </button>
+            <button class="nav-item" data-tab="notes" id="nav-notes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Notes</span>
+            </button>
+            <button class="nav-item" data-tab="timetable" id="nav-timetable">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Timetable</span>
+            </button>
+            <button class="nav-item" data-tab="pomodoro" id="nav-pomodoro">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Pomodoro</span>
+            </button>
+            <button class="nav-item" data-tab="profile" id="nav-profile">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar-sm">T</div>
+                <div class="user-info-sm">
+                    <span class="user-name-sm" id="sidebar-user-name">Tvisha</span>
+                    <span class="user-role-sm">Student</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main wrapper -->
+    <div class="main-wrapper">
+
+        <!-- Top Navbar -->
+        <header class="topbar" id="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="search-box" id="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder="Search anything..." id="global-search" autocomplete="off">
+                    <div class="search-dropdown" id="search-dropdown"></div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="notif-wrap" id="notif-wrap">
+                    <button class="topbar-btn" id="notif-btn" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notif-dot" id="notif-dot"></span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header"><h3>Notifications</h3><button class="btn-ghost sm" id="notif-clear">Clear all</button></div>
+                        <ul class="notif-list" id="notif-list"></ul>
+                    </div>
+                </div>
+                <button class="topbar-btn theme-btn" id="theme-toggle" title="Toggle theme">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <div class="topbar-profile" id="topbar-profile">
+                    <div class="profile-avatar">B</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="content" id="content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section class="panel active" id="panel-dashboard">
+                <div class="greeting-section">
+                    <div class="greeting-text">
+                        <h1 id="greeting-msg">Hey Tvisha 👋</h1>
+                        <p class="greeting-sub" id="greeting-date">Let's make today productive</p>
+                    </div>
+                    <div class="greeting-date-badge" id="date-badge"></div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-card-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                        <div class="stat-card-body">
+                            <span class="stat-card-value" id="stat-productivity">0%</span>
+                            <span class="stat-card-label">Productivity</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+                        <div class="stat-card-body">
+                            <span class="stat-card-value" id="stat-attendance">0%</span>
+                            <span class="stat-card-label">Attendance</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                        <div class="stat-card-body">
+                            <span class="stat-card-value" id="stat-tasks">0</span>
+                            <span class="stat-card-label">Tasks Done</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div class="stat-card-body">
+                            <span class="stat-card-value" id="stat-sessions">0</span>
+                            <span class="stat-card-label">Focus Sessions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-grid">
+                    <!-- Study Progress -->
+                    <div class="card progress-ring-card">
+                        <div class="card-head"><h2>Study Progress</h2></div>
+                        <div class="ring-container">
+                            <svg class="ring-svg" viewBox="0 0 140 140">
+                                <circle class="ring-bg" cx="70" cy="70" r="58"/>
+                                <circle class="ring-fill" cx="70" cy="70" r="58" id="study-ring"/>
+                            </svg>
+                            <div class="ring-label"><span id="study-ring-pct">0%</span><small>Completed</small></div>
+                        </div>
+                    </div>
+                    <!-- Quote -->
+                    <div class="card quote-card">
+                        <div class="card-head"><h2>Daily Motivation</h2><button class="icon-btn" id="refresh-quote" title="New quote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button></div>
+                        <blockquote class="quote-body" id="quote-text">Loading inspiration...</blockquote>
+                        <cite class="quote-author" id="quote-author"></cite>
+                    </div>
+                    <!-- Today's Tasks -->
+                    <div class="card today-card">
+                        <div class="card-head"><h2>Today's Tasks</h2></div>
+                        <ul class="mini-task-list" id="dash-tasks"></ul>
+                    </div>
+                    <!-- Deadlines -->
+                    <div class="card deadlines-card">
+                        <div class="card-head"><h2>Upcoming Deadlines</h2></div>
+                        <ul class="deadline-list" id="dash-deadlines"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ATTENDANCE ===== -->
+            <section class="panel" id="panel-attendance">
+                <div class="panel-title"><h1>Attendance Tracker</h1><p>Monitor your class attendance</p></div>
+                <div class="att-layout">
+                    <div class="card att-form-card">
+                        <h3>Add Subject</h3>
+                        <form id="att-form">
+                            <div class="field"><label for="att-subject">Subject</label><input id="att-subject" type="text" placeholder="e.g. Mathematics" required></div>
+                            <div class="field-row">
+                                <div class="field"><label for="att-attended">Attended</label><input id="att-attended" type="number" min="0" placeholder="0" required></div>
+                                <div class="field"><label for="att-total">Total</label><input id="att-total" type="number" min="1" placeholder="0" required></div>
+                            </div>
+                            <button type="submit" class="btn-primary" id="att-add-btn">Add Subject</button>
+                        </form>
+                    </div>
+                    <div class="card att-ring-card">
+                        <h3>Overall Attendance</h3>
+                        <div class="ring-container big">
+                            <svg class="ring-svg" viewBox="0 0 160 160">
+                                <circle class="ring-bg" cx="80" cy="80" r="66"/>
+                                <circle class="ring-fill" cx="80" cy="80" r="66" id="att-ring"/>
+                            </svg>
+                            <div class="ring-label"><span id="att-ring-pct">0%</span><small id="att-status">No data</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card"><div class="card-head"><h2>Subject Breakdown</h2></div><div id="att-list" class="att-subject-list"><p class="empty">No subjects added yet.</p></div></div>
+            </section>
+
+            <!-- ===== TASKS ===== -->
+            <section class="panel" id="panel-tasks">
+                <div class="panel-title"><h1>Task Manager</h1><p>Organize your to-dos efficiently</p></div>
+                <div class="card">
+                    <form id="task-form" class="task-form-row">
+                        <input type="text" id="task-input" placeholder="What needs to be done?" required>
+                        <select id="task-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+                        <input type="date" id="task-deadline">
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </form>
+                </div>
+                <div class="filter-row">
+                    <button class="chip active" data-filter="all">All</button>
+                    <button class="chip" data-filter="active">Active</button>
+                    <button class="chip" data-filter="completed">Completed</button>
+                </div>
+                <div class="card"><ul id="task-list" class="task-list"><li class="empty">No tasks yet. Add one above!</li></ul></div>
+            </section>
+
+            <!-- ===== NOTES ===== -->
+            <section class="panel" id="panel-notes">
+                <div class="panel-title"><h1>Notes</h1><p>Capture ideas &amp; lecture notes</p></div>
+                <div class="notes-toolbar">
+                    <div class="search-box sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search notes..." id="note-search"></div>
+                    <button class="btn-primary" id="new-note-btn">+ New Note</button>
+                </div>
+                <!-- Note Editor (hidden by default) -->
+                <div class="card note-editor" id="note-editor" style="display:none">
+                    <form id="note-form">
+                        <input type="text" id="note-title" placeholder="Note title..." required class="note-title-input">
+                        <textarea id="note-content" rows="5" placeholder="Write here..."></textarea>
+                        <div class="note-editor-footer">
+                            <div class="color-dots">
+                                <button type="button" class="cdot active" data-color="#FF6B4A" style="background:#FF6B4A"></button>
+                                <button type="button" class="cdot" data-color="#4CAF50" style="background:#4CAF50"></button>
+                                <button type="button" class="cdot" data-color="#2196F3" style="background:#2196F3"></button>
+                                <button type="button" class="cdot" data-color="#9C27B0" style="background:#9C27B0"></button>
+                                <button type="button" class="cdot" data-color="#FF9800" style="background:#FF9800"></button>
+                            </div>
+                            <div class="note-editor-actions">
+                                <button type="button" class="btn-ghost" id="cancel-note">Cancel</button>
+                                <button type="submit" class="btn-primary">Save</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="notes-grid" id="notes-grid"></div>
+            </section>
+
+            <!-- ===== TIMETABLE ===== -->
+            <section class="panel" id="panel-timetable">
+                <div class="panel-title"><h1>Timetable</h1><p>Your weekly class schedule</p></div>
+                <div class="card">
+                    <form id="tt-form" class="tt-form-row">
+                        <select id="tt-day" required><option value="">Day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+                        <input type="time" id="tt-time" required>
+                        <input type="text" id="tt-subject" placeholder="Subject" required>
+                        <input type="text" id="tt-room" placeholder="Room">
+                        <button type="submit" class="btn-primary">Add</button>
+                    </form>
+                </div>
+                <div class="tt-grid" id="tt-grid"></div>
+            </section>
+
+            <!-- ===== POMODORO ===== -->
+            <section class="panel" id="panel-pomodoro">
+                <div class="panel-title"><h1>Pomodoro Timer</h1><p>Stay focused with timed study sessions</p></div>
+                <div class="pomo-layout">
+                    <div class="card pomo-main-card">
+                        <div class="pomo-tabs">
+                            <button class="pomo-tab active" data-mode="focus">Focus</button>
+                            <button class="pomo-tab" data-mode="break">Break</button>
+                        </div>
+                        <div class="pomo-ring-wrap">
+                            <svg class="pomo-ring-svg" viewBox="0 0 260 260">
+                                <circle class="pomo-ring-bg" cx="130" cy="130" r="115"/>
+                                <circle class="pomo-ring-fill" cx="130" cy="130" r="115" id="pomo-ring"/>
+                            </svg>
+                            <div class="pomo-time"><span id="pomo-min">25</span>:<span id="pomo-sec">00</span></div>
+                        </div>
+                        <div class="pomo-controls">
+                            <button class="btn-pomo start" id="pomo-start">▶ Start</button>
+                            <button class="btn-pomo pause" id="pomo-pause" style="display:none">⏸ Pause</button>
+                            <button class="btn-pomo reset" id="pomo-reset">↺ Reset</button>
+                        </div>
+                        <div class="pomo-settings-row">
+                            <label>Focus <input type="number" id="pomo-focus-dur" value="25" min="1" max="120"> min</label>
+                            <label>Break <input type="number" id="pomo-break-dur" value="5" min="1" max="60"> min</label>
+                        </div>
+                    </div>
+                    <div class="card pomo-stats-card">
+                        <h3>Session Stats</h3>
+                        <div class="pomo-stat"><span>Today</span><strong id="pomo-today">0</strong></div>
+                        <div class="pomo-stat"><span>Total Focus</span><strong id="pomo-total-min">0 min</strong></div>
+                        <div class="pomo-stat"><span>All-time</span><strong id="pomo-all">0</strong></div>
+                        <div class="pomo-streak-box">🔥 <strong id="pomo-streak">0</strong> day streak</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE & SETTINGS ===== -->
+            <section class="panel" id="panel-profile">
+                <div class="panel-title"><h1>Profile & Settings</h1><p>Customize your dashboard</p></div>
+                <div class="settings-grid">
+                    <div class="card profile-card-big">
+                        <div class="profile-avatar-big" id="profile-avatar-big">T</div>
+                        <form id="profile-form">
+                            <div class="field"><label for="pf-name">Name</label><input id="pf-name" type="text" placeholder="Your name"></div>
+                            <div class="field"><label for="pf-roll">Roll Number</label><input id="pf-roll" type="text" placeholder="e.g. 2024CSE001"></div>
+                            <div class="field"><label for="pf-section">Section</label><input id="pf-section" type="text" placeholder="e.g. A"></div>
+                            <div class="field"><label for="pf-semester">Semester</label><select id="pf-semester"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+                            <button type="submit" class="btn-primary full">Save Profile</button>
+                        </form>
+                    </div>
+                    <div class="card settings-options-card">
+                        <h3>Appearance</h3>
+                        <div class="setting-row">
+                            <span>Theme</span>
+                            <div class="toggle-group">
+                                <button class="toggle-opt active" data-theme="light" id="opt-light">☀️ Light</button>
+                                <button class="toggle-opt" data-theme="dark" id="opt-dark">🌙 Dark</button>
+                            </div>
+                        </div>
+                        <h3 style="margin-top:1.8rem">Data</h3>
+                        <div class="setting-row"><span>Export data</span><button class="btn-ghost" id="export-btn">Export JSON</button></div>
+                        <div class="setting-row danger"><div><span>Reset all data</span><small>Permanently deletes everything</small></div><button class="btn-danger" id="reset-btn">Reset</button></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-wrap" id="toast-wrap"></div>
+    <!-- Modal -->
+    <div class="modal-bg" id="modal-bg"><div class="modal card"><h2 id="modal-title">Confirm</h2><p id="modal-msg">Are you sure?</p><div class="modal-btns"><button class="btn-ghost" id="modal-cancel">Cancel</button><button class="btn-danger" id="modal-confirm">Confirm</button></div></div></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
